@@ -258,6 +258,14 @@
     .brand h1 span{ color:var(--muted); }
     .count, .dscore{ color:var(--ink) !important; }
   </style>
+
+  <style>
+    .home-sec{ background:#FFFFFF; border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:14px; }
+    .home-sec.sec-vocab{ border-top:4px solid #6C5CE7; }
+    .home-sec.sec-toeic{ border-top:4px solid #0E7C86; }
+    .home-sec-h{ font-weight:800; font-size:15px; margin:2px 0 12px; letter-spacing:.02em; }
+    .home-sec .section-label:first-of-type{ margin-top:0 }
+  </style>
 </head>
 <body>
 <div class="app">
@@ -274,51 +282,74 @@
       <div class="stat"><div class="num" id="statWeak">0</div><div class="lbl">苦手な単語</div></div>
     </div>
 
-    <p class="section-label">単語帳をえらぶ</p>
-    <div class="set-pick">
-      <select id="setSelect" aria-label="単語帳をえらぶ"></select>
+    <div class="home-sec sec-vocab">
+      <div class="home-sec-h">📖 単語で覚える</div>
+      <p class="section-label">単語帳をえらぶ</p>
+      <div class="set-pick">
+        <select id="setSelect" aria-label="単語帳をえらぶ"></select>
+      </div>
+
+      <p class="section-label" style="margin-top:16px">モードをえらぶ</p>
+      <div class="mode-grid">
+        <button class="mode" data-mode="choice" aria-pressed="true">
+          <span class="ico">📖</span>
+          <span><span class="t">4択モード</span><span class="d">英単語を見て、意味を4つから選ぶ</span></span>
+        </button>
+        <button class="mode" data-mode="listen" aria-pressed="false">
+          <span class="ico">🔊</span>
+          <span><span class="t">発音モード</span><span class="d">発音を聞いて、意味を4つから選ぶ</span></span>
+        </button>
+        <button class="mode" data-mode="study" aria-pressed="false">
+          <span class="ico">🧠</span>
+          <span><span class="t">覚えるモード</span><span class="d">カードで意味・発音・例文を見て覚える</span></span>
+        </button>
+      </div>
+
+      <p class="section-label" style="margin-top:16px">出題する範囲</p>
+      <div class="pills" id="rangePills">
+        <button class="pill" data-range="all" aria-pressed="true">すべての単語</button>
+        <button class="pill" id="weakPill" data-range="weak" aria-pressed="false">苦手だけ (0)</button>
+      </div>
+
+      <p class="section-label" style="margin-top:16px">出題する数</p>
+      <div class="pills" id="countPills">
+        <button class="pill" data-count="10" aria-pressed="true">10問</button>
+        <button class="pill" data-count="20" aria-pressed="false">20問</button>
+        <button class="pill" data-count="50" aria-pressed="false">50問</button>
+        <button class="pill" data-count="all" aria-pressed="false">ぜんぶ</button>
+      </div>
     </div>
 
-    <p class="section-label" style="margin-top:18px">モードをえらぶ</p>
-    <div class="mode-grid">
-      <button class="mode" data-mode="choice" aria-pressed="true">
-        <span class="ico">📖</span>
-        <span><span class="t">4択モード</span><span class="d">英単語を見て、意味を4つから選ぶ</span></span>
-      </button>
-      <button class="mode" data-mode="listen" aria-pressed="false">
-        <span class="ico">🔊</span>
-        <span><span class="t">発音モード</span><span class="d">発音を聞いて、意味を4つから選ぶ</span></span>
-      </button>
-      <button class="mode" data-mode="study" aria-pressed="false">
-        <span class="ico">🧠</span>
-        <span><span class="t">覚えるモード</span><span class="d">カードで意味・発音・例文を見て覚える</span></span>
-      </button>
-      <button class="mode" data-mode="drill" aria-pressed="false">
-        <span class="ico">📝</span>
-        <span><span class="t">Part5 文法演習</span><span class="d">空所補充の英文を解いて、解説で確認する</span></span>
-      </button>
-      <button class="mode" data-mode="read" aria-pressed="false">
-        <span class="ico">📄</span>
-        <span><span class="t">Part7 読解</span><span class="d">メール・告知などを読んで設問に答える</span></span>
-      </button>
-      <button class="mode" data-mode="part6" aria-pressed="false">
-        <span class="ico">📃</span>
-        <span><span class="t">Part6 長文穴埋め</span><span class="d">長文の空所に語句・文を補う（文挿入あり）</span></span>
-      </button>
-    </div>
+    <div class="home-sec sec-toeic">
+      <div class="home-sec-h">📝 TOEIC形式で解く</div>
+      <p class="section-label">モードをえらぶ</p>
+      <div class="mode-grid">
+        <button class="mode" data-mode="drill" aria-pressed="false">
+          <span class="ico">📝</span>
+          <span><span class="t">Part5 文法演習</span><span class="d">空所補充の英文を解いて、解説で確認する</span></span>
+        </button>
+        <button class="mode" data-mode="part6" aria-pressed="false">
+          <span class="ico">📃</span>
+          <span><span class="t">Part6 長文穴埋め</span><span class="d">長文の空所に語句・文を補う（文挿入あり）</span></span>
+        </button>
+        <button class="mode" data-mode="read" aria-pressed="false">
+          <span class="ico">📄</span>
+          <span><span class="t">Part7 読解</span><span class="d">メール・告知などを読んで設問に答える</span></span>
+        </button>
+      </div>
 
-    <p class="section-label" style="margin-top:18px">出題する範囲</p>
-    <div class="pills" id="rangePills">
-      <button class="pill" data-range="all" aria-pressed="true">すべての単語</button>
-      <button class="pill" id="weakPill" data-range="weak" aria-pressed="false">苦手だけ (0)</button>
-    </div>
-
-    <p class="section-label" style="margin-top:18px">出題する数</p>
-    <div class="pills" id="countPills">
-      <button class="pill" data-count="10" aria-pressed="true">10問</button>
-      <button class="pill" data-count="20" aria-pressed="false">20問</button>
-      <button class="pill" data-count="50" aria-pressed="false">50問</button>
-      <button class="pill" data-count="all" aria-pressed="false">ぜんぶ</button>
+      <p class="section-label" style="margin-top:16px">Part5 演習の設定（範囲・数）</p>
+      <div class="pills" id="p5Range">
+        <button class="pill" data-range="all" aria-pressed="true">すべて</button>
+        <button class="pill" data-range="weak" aria-pressed="false">苦手な文法だけ</button>
+      </div>
+      <div class="pills" id="p5Count" style="margin-top:8px">
+        <button class="pill" data-count="10" aria-pressed="true">10問</button>
+        <button class="pill" data-count="20" aria-pressed="false">20問</button>
+        <button class="pill" data-count="50" aria-pressed="false">50問</button>
+        <button class="pill" data-count="all" aria-pressed="false">ぜんぶ</button>
+      </div>
+      <p class="section-label" style="margin-top:10px;opacity:.7;font-size:.78rem">※ Part6・Part7は長文ごとに全問出題します</p>
     </div>
 
     <div style="margin-top:18px"><button class="btn" id="startBtn">はじめる</button></div>
@@ -3597,6 +3628,8 @@ $("#countPills").addEventListener("click",e=>{
   p.setAttribute("aria-pressed","true");
   countSel = p.dataset.count==="all" ? "all" : parseInt(p.dataset.count,10);
 });
+$("#p5Count").addEventListener("click",e=>{ const p=e.target.closest(".pill"); if(!p) return; $("#p5Count").querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed","false")); p.setAttribute("aria-pressed","true"); });
+$("#p5Range").addEventListener("click",e=>{ const p=e.target.closest(".pill"); if(!p) return; $("#p5Range").querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed","false")); p.setAttribute("aria-pressed","true"); });
 function selectRange(r){
   rangeSel = r;
   $("#rangePills").querySelectorAll(".pill").forEach(x=>
@@ -3908,7 +3941,7 @@ const QUIZ5 = [
 let dq=[], dIdx=0, dScore=0, dAnswered=false, drillDone=false;
 function startDrill(){
   let pool = QUIZ5.slice();
-  const rw = document.querySelector('#rangePills .pill[aria-pressed="true"]');
+  const rw = document.querySelector('#p5Range .pill[aria-pressed="true"]');
   if(rw && rw.dataset.range==="weak"){
     const ps=qsLoad(LS_P5PTS,{});
     const weak=Object.entries(ps).filter(([k,v])=>v.t>=3 && (v.c/v.t)<0.8).map(([k])=>k);
@@ -3916,7 +3949,7 @@ function startDrill(){
   }
   dq = pool;
   for(let i=dq.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [dq[i],dq[j]]=[dq[j],dq[i]]; }
-  const cp=document.querySelector('#countPills .pill[aria-pressed="true"]');
+  const cp=document.querySelector('#p5Count .pill[aria-pressed="true"]');
   let cnt=cp?cp.dataset.count:"all";
   if(cnt!=="all"){ dq=dq.slice(0, Math.min(parseInt(cnt,10), dq.length)); }
   dIdx=0; dScore=0; drillDone=false;
